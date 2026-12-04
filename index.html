@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sophie Confeitaria | Sento-Sé</title>
+  <meta name="description" content="Confeitaria e café em Sento-Sé, Bahia. Conheça a vitrine de bolos, doces, fatias e bebidas da Sophie Confeitaria.">
+  <meta name="theme-color" content="#233D35">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://merchant-assets.pede.ai">
+  <style>
+    :root {
+      --paper:#fbf8f1;
+      --ink:#252525;
+      --accent:#7b5742;
+      --accent2:#d6a06a;
+      --soft:#eee6da;
+      --display:Georgia,serif;
+      --body:Arial,sans-serif;
+      --radius:22px;
+    }
+
+    * {
+      box-sizing:border-box;
+    }
+
+    html {
+      scroll-behavior:smooth;
+    }
+
+    body {
+      margin:0;
+      background:var(--paper);
+      color:var(--ink);
+      font-family:var(--body);
+      font-size:16px;
+      line-height:1.6;
+    }
+
+    a {
+      color:inherit;
+    }
+
+    img {
+      display:block;
+      max-width:100%;
+    }
+
+    .wrap {
+      width:min(1160px,calc(100% - 44px));
+      margin-inline:auto;
+    }
+
+    .skip {
+      position:absolute;
+      left:-9999px;
+      top:auto;
+      background:#fff;
+      color:#111;
+      padding:10px;
+      z-index:999;
+    }
+
+    .skip:focus {
+      left:12px;
+      top:12px;
+    }
+
+    .topline {
+      padding:9px 20px;
+      text-align:center;
+      font-size:11px;
+      letter-spacing:.13em;
+      text-transform:uppercase;
+      background:var(--ink);
+      color:var(--paper);
+    }
+
+    header {
+      position:sticky;
+      top:0;
+      z-index:20;
+      background:color-mix(in srgb,var(--paper) 92%,transparent);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent);
+    }
+
+    .nav {
+      min-height:82px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+    }
+
+    .wordmark {
+      display:flex;
+      flex-direction:column;
+      text-decoration:none;
+      line-height:1.05;
+    }
+
+    .wordmark strong {
+      font-family:var(--display);
+      font-size:27px;
+      letter-spacing:-.04em;
+    }
+
+    .wordmark small {
+      font-size:9px;
+      letter-spacing:.2em;
+      text-transform:uppercase;
+      margin-top:6px;
+    }
+
+    .navlinks {
+      display:flex;
+      align-items:center;
+      gap:27px;
+    }
+
+    .navlinks a {
+      text-decoration:none;
+      font-size:13px;
+      letter-spacing:.03em;
+    }
+
+    .navlinks a:hover {
+      text-decoration:underline;
+      text-underline-offset:5px;
+    }
+
+    .nav-cta,.button {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      min-height:48px;
+      padding:0 23px;
+      border-radius:999px;
+      text-decoration:none;
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:.04em;
+      border:1px solid var(--accent);
+      background:var(--accent);
+      color:white;
+      transition:transform .2s ease,background .2s ease;
+    }
+
+    .nav-cta:hover,.button:hover {
+      transform:translateY(-2px);
+      background:var(--ink);
+      border-color:var(--ink);
+    }
+
+    .button.secondary {
+      background:transparent;
+      color:var(--ink);
+      border-color:color-mix(in srgb,var(--ink) 35%,transparent);
+    }
+
+    .button.secondary:hover {
+      background:var(--ink);
+      color:white;
+    }
+
+    .menu-toggle {
+      display:none;
+      background:transparent;
+      border:1px solid currentColor;
+      border-radius:50%;
+      width:44px;
+      height:44px;
+      font-size:19px;
+      color:var(--ink);
+    }
+
+    .eyebrow {
+      font-size:10px;
+      letter-spacing:.2em;
+      text-transform:uppercase;
+      font-weight:700;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .eyebrow:before {
+      content:"";
+      width:24px;
+      height:1px;
+      background:currentColor;
+    }
+
+    .hero {
+      padding:70px 0 76px;
+      overflow:hidden;
+    }
+
+    .hero-grid {
+      display:grid;
+      grid-template-columns: .93fr 1.07fr;
+      gap:64px;
+      align-items:center;
+    }
+
+    .hero h1 {
+      font-family:var(--display);
+      font-size:clamp(44px,6vw,78px);
+      line-height:.98;
+      letter-spacing:-.055em;
+      font-weight:500;
+      margin:22px 0 22px;
+      max-width:650px;
+    }
+
+    .hero p {
+      font-size:17px;
+      line-height:1.7;
+      max-width:480px;
+      color:color-mix(in srgb,var(--ink) 76%,transparent);
+      margin:0 0 27px;
+    }
+
+    .actions {
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+    }
+
+    .hero-photo {
+      position:relative;
+      min-height:530px;
+      border-radius:var(--radius);
+      overflow:hidden;
+      background:var(--soft);
+    }
+
+    .hero-photo img {
+      width:100%;
+      height:100%;
+      min-height:530px;
+      object-fit:cover;
+    }
+
+    .photo-note {
+      position:absolute;
+      bottom:13px;
+      left:13px;
+      background:rgba(255,255,255,.9);
+      color:#333;
+      border-radius:99px;
+      padding:7px 12px;
+      font-size:9px;
+      letter-spacing:.02em;
+    }
+
+    .intro {
+      padding:80px 0;
+      display:grid;
+      grid-template-columns:.7fr 1.3fr;
+      gap:60px;
+      align-items:start;
+      border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);
+    }
+
+    .intro h2,.section-head h2 {
+      font-family:var(--display);
+      font-size:clamp(34px,4vw,54px);
+      line-height:1.06;
+      letter-spacing:-.04em;
+      font-weight:500;
+      margin:15px 0;
+    }
+
+    .intro p {
+      font-size:18px;
+      line-height:1.8;
+      max-width:670px;
+      margin:8px 0;
+      color:color-mix(in srgb,var(--ink) 78%,transparent);
+    }
+
+    .proof {
+      display:inline-flex;
+      margin-top:20px;
+      padding:10px 15px;
+      border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);
+      border-radius:999px;
+      font-size:11px;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+    }
+
+    .gallery {
+      padding:82px 0;
+      background:var(--soft);
+    }
+
+    .section-head {
+      display:flex;
+      justify-content:space-between;
+      align-items:end;
+      gap:30px;
+      margin-bottom:35px;
+    }
+
+    .section-head p {
+      max-width:340px;
+      font-size:14px;
+      color:color-mix(in srgb,var(--ink) 72%,transparent);
+      margin:0 0 7px;
+    }
+
+    .cards {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+    }
+
+    .product-card {
+      background:var(--paper);
+      border-radius:var(--radius);
+      overflow:hidden;
+      min-width:0;
+    }
+
+    .product-card figure {
+      margin:0;
+      height:300px;
+      position:relative;
+      overflow:hidden;
+      background:var(--soft);
+    }
+
+    .product-card img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:transform .55s ease;
+    }
+
+    .product-card:hover img {
+      transform:scale(1.04);
+    }
+
+    .product-card figcaption {
+      position:absolute;
+      bottom:10px;
+      left:10px;
+      background:rgba(255,255,255,.91);
+      border-radius:20px;
+      padding:5px 9px;
+      font-size:9px;
+      color:#333;
+    }
+
+    .product-card .card-body {
+      padding:22px 22px 25px;
+    }
+
+    .product-card h3 {
+      font-family:var(--display);
+      font-weight:500;
+      font-size:25px;
+      line-height:1.15;
+      margin:0 0 8px;
+    }
+
+    .product-card p {
+      font-size:13px;
+      color:color-mix(in srgb,var(--ink) 75%,transparent);
+      margin:0;
+    }
+
+    .order {
+      padding:84px 0;
+    }
+
+    .order-box {
+      padding:54px 58px;
+      border-radius:calc(var(--radius) + 12px);
+      background:var(--accent);
+      color:white;
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:40px;
+      align-items:center;
+    }
+
+    .order-box h2 {
+      font-family:var(--display);
+      font-size:clamp(34px,4vw,52px);
+      font-weight:500;
+      line-height:1.04;
+      letter-spacing:-.04em;
+      margin:8px 0 13px;
+    }
+
+    .order-box p {
+      max-width:600px;
+      color:rgba(255,255,255,.82);
+      margin:0;
+    }
+
+    .order-box .button {
+      background:var(--paper);
+      color:var(--ink);
+      border-color:var(--paper);
+      white-space:nowrap;
+    }
+
+    .order-box .button:hover {
+      background:var(--ink);
+      color:white;
+      border-color:var(--ink);
+    }
+
+    footer {
+      padding:35px 0 28px;
+      border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);
+    }
+
+    .footer-row {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+    }
+
+    .footer-meta {
+      font-size:11px;
+      color:color-mix(in srgb,var(--ink) 68%,transparent);
+    }
+
+    .footer-links {
+      display:flex;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+
+    .footer-links a {
+      font-size:11px;
+      text-decoration:none;
+    }
+
+    .footer-links a:hover {
+      text-decoration:underline;
+    }
+
+    .legal-note {
+      text-align:center;
+      font-size:9px;
+      color:color-mix(in srgb,var(--ink) 55%,transparent);
+      margin-top:23px;
+    }
+
+
+    @media(max-width:800px) {
+      .wrap {
+        width:min(100% - 32px,620px);
+      }
+
+      .nav {
+        min-height:72px;
+      }
+
+      .menu-toggle {
+        display:block;
+      }
+
+      .navlinks {
+        display:none;
+        position:absolute;
+        top:72px;
+        left:0;
+        right:0;
+        background:var(--paper);
+        padding:20px 22px 26px;
+        border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent);
+        flex-direction:column;
+        align-items:stretch;
+        gap:17px;
+      }
+
+      .navlinks.open {
+        display:flex;
+      }
+
+      .navlinks a {
+        font-size:15px;
+      }
+
+      .nav-cta {
+        display:none;
+      }
+
+      .hero {
+        padding:45px 0 55px;
+      }
+
+      .hero-grid {
+        grid-template-columns:1fr;
+        gap:32px;
+      }
+
+      .hero h1 {
+        font-size:clamp(42px,12vw,60px);
+        max-width:560px;
+      }
+
+      .hero p {
+        font-size:16px;
+      }
+
+      .hero-photo,.hero-photo img {
+        min-height:390px;
+        height:390px;
+      }
+
+      .intro {
+        padding:58px 0;
+        grid-template-columns:1fr;
+        gap:15px;
+      }
+
+      .intro p {
+        font-size:16px;
+      }
+
+      .gallery {
+        padding:60px 0;
+      }
+
+      .section-head {
+        align-items:start;
+        flex-direction:column;
+        gap:8px;
+      }
+
+      .cards {
+        grid-template-columns:1fr 1fr;
+        gap:13px;
+      }
+
+      .product-card figure {
+        height:230px;
+      }
+
+      .product-card .card-body {
+        padding:17px;
+      }
+
+      .product-card h3 {
+        font-size:22px;
+      }
+
+      .order {
+        padding:60px 0;
+      }
+
+      .order-box {
+        grid-template-columns:1fr;
+        padding:35px 28px;
+        gap:24px;
+      }
+
+      .order-box .button {
+        justify-self:start;
+      }
+
+      .footer-row {
+        align-items:flex-start;
+        flex-direction:column;
+        gap:14px;
+      }
+    }
+
+    @media(max-width:480px) {
+      .cards {
+        grid-template-columns:1fr;
+      }
+
+      .product-card figure {
+        height:280px;
+      }
+
+      .hero-photo,.hero-photo img {
+        min-height:330px;
+        height:330px;
+      }
+
+      .actions .button {
+        width:100%;
+      }
+
+      .order-box {
+        padding:31px 23px;
+      }
+    }
+
+    @media(max-width:800px) {
+      .hero h1 {
+        font-size:clamp(36px,10vw,48px);
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior:auto;
+      }
+
+      *,*::before,*::after {
+        animation-duration:.01ms!important;
+        animation-iteration-count:1!important;
+        transition-duration:.01ms!important;
+      }
+    }
+
+    :focus-visible {
+      outline:3px solid var(--accent2);
+      outline-offset:4px;
+    }
+
+    :root {
+      --paper:#F5F0E6;
+      --ink:#23352F;
+      --accent:#29483E;
+      --accent2:#C58B58;
+      --soft:#E7E1D5;
+      --display:Georgia,'Times New Roman',serif;
+      --body:'Trebuchet MS',Arial,sans-serif;
+      --radius:4px;
+    }
+
+    .topline {
+      background:#233D35;
+    }
+
+    .wordmark strong {
+      font-size:32px;
+      letter-spacing:.03em;
+    }
+
+    .wordmark small {
+      color:#8A5E41;
+    }
+
+    .hero-photo {
+      border-radius:4px 4px 44% 4px;
+      box-shadow:22px 22px 0 #D6C7B2;
+    }
+
+    .hero h1 {
+      max-width:560px;
+    }
+
+    .intro {
+      border-top:1px solid #cfc4b4;
+    }
+
+    .gallery {
+      background:#e6dfd2;
+    }
+
+    .product-card {
+      border-radius:4px;
+      box-shadow:0 10px 24px rgba(35,53,47,.07);
+    }
+
+    .product-card figure {
+      border-radius:4px 4px 0 0;
+    }
+
+    .order-box {
+      background:#29483e;
+      border-radius:4px 4px 54px 4px;
+    }
+
+    .category-ribbon {
+      background:#233D35;
+      color:#F5F0E6;
+      padding:22px 0;
+    }
+
+    .category-line {
+      display:flex;
+      align-items:center;
+      gap:13px;
+      flex-wrap:wrap;
+    }
+
+    .category-line strong {
+      font-family:Georgia,serif;
+      font-size:20px;
+      font-weight:400;
+      margin-right:15px;
+    }
+
+    .category-line span {
+      font-size:10px;
+      letter-spacing:.09em;
+      text-transform:uppercase;
+      border:1px solid #8ba094;
+      border-radius:99px;
+      padding:8px 12px;
+    }
+
+    .coffee-feature {
+      padding:76px 0;
+      background:#F5F0E6;
+    }
+
+    .coffee-grid {
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:60px;
+      align-items:center;
+    }
+
+    .coffee-grid img {
+      width:100%;
+      height:390px;
+      object-fit:cover;
+      border-radius:4px 4px 40% 4px;
+    }
+
+    .coffee-grid h2 {
+      font:500 clamp(32px,4vw,52px)/1.05 Georgia,serif;
+      margin:12px 0;
+    }
+
+    .coffee-grid p {
+      max-width:480px;
+      line-height:1.8;
+    }
+
+    .sophie-cards {
+      grid-template-columns:1.1fr .9fr .9fr;
+    }
+
+    .sophie-cards .product-card:first-child figure {
+      height:360px;
+    }
+
+    .sophie-cards .product-card:not(:first-child) figure {
+      height:260px;
+    }
+
+    @media(max-width:800px) {
+      .coffee-grid {
+        grid-template-columns:1fr;
+        gap:26px;
+      }
+
+      .coffee-grid img {
+        height:300px;
+      }
+
+      .sophie-cards {
+        grid-template-columns:1fr 1fr;
+      }
+
+      .sophie-cards .product-card:first-child {
+        grid-column:span 2;
+      }
+
+      .sophie-cards .product-card:first-child figure {
+        height:270px;
+      }
+    }
+
+    @media(max-width:480px) {
+      .category-line {
+        gap:7px;
+      }
+
+      .category-line strong {
+        width:100%;
+      }
+
+      .sophie-cards {
+        grid-template-columns:1fr;
+      }
+
+      .sophie-cards .product-card:first-child {
+        grid-column:auto;
+      }
+    }
+
+
+    html.scroll-reveal-ready [data-reveal] {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+
+    html.scroll-reveal-ready [data-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html.scroll-reveal-ready [data-reveal] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <div class="topline">Sento-Sé · Bahia <span aria-hidden="true">·</span> CONFEITARIA &amp; CAFÉ</div>
+
+  <header>
+    <div class="wrap nav">
+      <span class="wordmark"><strong>SOPHIE</strong><small>CONFEITARIA &amp; CAFÉ</small></span>
+
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+
+      <nav id="main-nav" class="navlinks" aria-label="Navegação principal"><a href="#sobre">A marca</a><a href="#vitrine">Vitrine</a><a href="#encomendas">Encomendas</a><a href="https://www.instagram.com/confeitariasophie/" target="_blank" rel="noopener">Instagram ↗</a></nav>
+
+      <a class="nav-cta" href="https://pede.ai/ba/sento-se/rosangela-freire-confeitaria1" target="_blank" rel="noopener">Ver cardápio ↗</a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" id="inicio">
+      <div class="wrap hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow">Confeitaria & café</div>
+
+          <h1>Um lugar para desacelerar e adoçar o dia.</h1>
+
+          <p>Há aproximadamente 13 anos, a Sophie faz parte dos momentos doces de Sento-Sé. Um espaço para descobrir a confeitaria, escolher seu favorito e aproveitar uma pausa.</p>
+
+          <div class="actions"><a class="button" href="https://pede.ai/ba/sento-se/rosangela-freire-confeitaria1" target="_blank" rel="noopener">Ver cardápio ↗</a><a class="button secondary" href="#vitrine">Explorar a vitrine ↓</a></div>
+        </div>
+
+        <figure class="hero-photo">
+          <img src="https://merchant-assets.pede.ai/cardapio/14195/1747366_1784547990745.webp" alt="Fatia de bolo em camadas com creme e morangos, imagem do cardápio público da Sophie" fetchpriority="high">
+
+          <figcaption class="photo-note">Fotografia encontrada no cardápio público da Sophie</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="category-ribbon">
+      <div class="wrap category-line"><strong>Na vitrine</strong><span>Fatias</span><span>Brigadeiros</span><span>Cafeteria</span><span>Mini porções</span><span>Bolos e doces</span><span>Salgados</span><span>Bolos caseiros</span><span>Bebidas</span></div>
+    </section>
+
+    <section class="wrap intro" id="sobre">
+      <div>
+        <div class="eyebrow">Nossa trajetória</div>
+
+        <h2>Mais do que um doce: uma pausa no dia.</h2>
+
+        <span class="proof">Aproximadamente 13 anos de atuação</span>
+      </div>
+
+      <div>
+        <p>A Sophie reúne confeitaria e café em uma mesma experiência. A vitrine pública apresenta fatias, brigadeiros, bolos, doces, salgados, bebidas e opções de cafeteria.</p>
+      </div>
+    </section>
+
+    <section class="gallery" id="vitrine">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Para acompanhar seu momento</div>
+
+            <h2>Da vitrine ao café.</h2>
+          </div>
+
+          <p>Consulte o cardápio atualizado para ver opções e disponibilidade.</p>
+        </div>
+
+        <div class="cards sophie-cards">
+          <article class="product-card">
+            <figure>
+              <img src="https://merchant-assets.pede.ai/cardapio/14195/1917864_1784548465968.webp" alt="Fatias e bolos — fotografia demonstrativa" loading="lazy" decoding="async">
+
+              <figcaption>Fotografia do cardápio público</figcaption>
+            </figure>
+
+            <div class="card-body">
+              <h3>Fatias e bolos</h3>
+
+              <p>Uma vitrine para descobrir sabores e escolher sua próxima fatia.</p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <figure>
+              <img src="https://images.unsplash.com/photo-1597917395752-07651a302082?auto=format&amp;fit=crop&amp;w=1100&amp;q=82" alt="Brigadeiros e doces — fotografia demonstrativa" loading="lazy" decoding="async">
+
+              <figcaption>Imagem ilustrativa — substituir</figcaption>
+            </figure>
+
+            <div class="card-body">
+              <h3>Brigadeiros e doces</h3>
+
+              <p>Pequenas escolhas para acompanhar o café ou adoçar o dia.</p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <figure>
+              <img src="https://images.unsplash.com/photo-1536599524557-5f784dd53282?auto=format&amp;fit=crop&amp;w=1100&amp;q=82" alt="Café e acompanhamentos — fotografia demonstrativa" loading="lazy" decoding="async">
+
+              <figcaption>Imagem ilustrativa — substituir</figcaption>
+            </figure>
+
+            <div class="card-body">
+              <h3>Café e acompanhamentos</h3>
+
+              <p>Uma seção para reunir bebidas, cafeteria e opções salgadas.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="coffee-feature">
+      <div class="wrap coffee-grid">
+        <img src="https://merchant-assets.pede.ai/cardapio/14195/1917864_1784548465968.webp" alt="Produto fotografado no cardápio público da Sophie" loading="lazy">
+
+        <div>
+          <div class="eyebrow">Confeitaria & cafeteria</div>
+
+          <h2>Um momento gostoso cabe no meio do dia.</h2>
+
+          <p>Além dos bolos e doces, a vitrine pública também reúne bebidas, cafeteria e opções salgadas. Consulte o que está disponível no cardápio.</p>
+
+          <a class="button" href="https://pede.ai/ba/sento-se/rosangela-freire-confeitaria1" target="_blank" rel="noopener">Ver cardápio ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="order" id="encomendas">
+      <div class="wrap">
+        <div class="order-box">
+          <div>
+            <div class="eyebrow">Vamos conversar</div>
+
+            <h2>Tem uma ocasião em mente?</h2>
+
+            <p>Escolha o que deseja, consulte o cardápio atualizado e conclua seu pedido pelo canal disponível. Para encomendas especiais, fale diretamente com a confeitaria.</p>
+          </div>
+
+          <a class="button" href="https://pede.ai/ba/sento-se/rosangela-freire-confeitaria1" target="_blank" rel="noopener">Ver cardápio ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-row">
+        <div class="footer-meta"><strong>Sophie Confeitaria</strong><br>Sento-Sé · Bahia</div>
+
+        <div class="footer-links"><a href="https://www.instagram.com/confeitariasophie/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://pede.ai/ba/sento-se/rosangela-freire-confeitaria1" target="_blank" rel="noopener">Ver cardápio ↗</a><a href="#inicio">Voltar ao topo ↑</a></div>
+      </div>
+
+      <div class="legal-note">Protótipo demonstrativo. Fotografias marcadas como ilustrativas não representam necessariamente produtos da marca.</div>
+    </div>
+  </footer>
+
+  <script>const toggle=document.querySelector('.menu-toggle');const nav=document.querySelector('#main-nav');toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');toggle.textContent=open?'×':'☰'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Abrir menu');toggle.textContent='☰'}));</script>
+  <script>
+    (() => {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion || !('IntersectionObserver' in window)) return;
+
+      const elements = document.querySelectorAll('h1, h2, h3, h4, h5, h6, p, img, button, .button, .nav-cta, .tile');
+      const groupCounts = new Map();
+      const baseDelay = (element) => {
+        if (element.matches('h1, h2, h3, h4, h5, h6')) return 0;
+        if (element.matches('p')) return 70;
+        if (element.matches('img')) return 130;
+        return 190;
+      };
+
+      elements.forEach((element) => {
+        const group = element.closest('section, header, footer, main') || document.body;
+        const index = groupCounts.get(group) || 0;
+        groupCounts.set(group, index + 1);
+        element.dataset.reveal = '';
+        element.style.setProperty('--reveal-delay', `${baseDelay(element) + Math.min(index * 35, 140)}ms`);
+      });
+
+      document.documentElement.classList.add('scroll-reveal-ready');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+
+      elements.forEach((element) => observer.observe(element));
+    })();
+  </script>
+  </body>
+</html>
