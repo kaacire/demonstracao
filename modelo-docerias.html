@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Modelo de site para docerias, confeitarias e pequenos negócios de doces.">
+  <meta name="theme-color" content="#f6f1e8">
+  <title>Sua Doceria — modelo para docerias</title>
+  <style>
+    :root {
+      --paper: #f6f1e8;
+      --cream: #fffaf2;
+      --ink: #34251f;
+      --muted: #78675d;
+      --berry: #8c3d4b;
+      --berry-dark: #672b38;
+      --peach: #e9b59d;
+      --sage: #75806b;
+      --line: rgba(52, 37, 31, .15);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Trebuchet MS", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); line-height: 1.6; }
+    a { color: inherit; }
+    .announcement { padding: .55rem 1rem; text-align: center; background: var(--berry-dark); color: #fff8ef; font-size: .76rem; letter-spacing: .12em; text-transform: uppercase; }
+    .nav-wrap { position: sticky; top: 0; z-index: 5; background: rgba(246,241,232,.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    nav { width: min(1160px, calc(100% - 3rem)); min-height: 78px; margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 2rem; }
+    .brand { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; font-family: var(--serif); font-size: 1.3rem; font-weight: bold; line-height: 1.05; }
+    .brand-mark { width: 38px; height: 38px; border-radius: 50% 50% 48% 52%; display: grid; place-items: center; color: var(--cream); background: var(--berry); font-size: 1.1rem; }
+    .brand small { display: block; margin-top: .26rem; font: .58rem var(--sans); font-weight: 400; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+    .nav-links { display: flex; gap: clamp(1rem, 3vw, 2.4rem); align-items: center; }
+    .nav-links a { font-size: .86rem; text-decoration: none; }
+    .nav-links a:hover { color: var(--berry); }
+    .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: .5rem; padding: .75rem 1.25rem; border: 1px solid var(--berry); border-radius: 999px; background: var(--berry); color: white; text-decoration: none; font-size: .84rem; transition: transform .2s, background .2s; }
+    .button:hover { transform: translateY(-2px); background: var(--berry-dark); }
+    .button.light { background: transparent; color: var(--berry-dark); }
+    .button.light:hover { background: rgba(140,61,75,.08); }
+    .hero { width: min(1160px, calc(100% - 3rem)); min-height: 600px; margin: auto; padding: 4rem 0 5rem; display: grid; grid-template-columns: 1fr .92fr; align-items: center; gap: clamp(2rem, 7vw, 6rem); }
+    .eyebrow { display: flex; align-items: center; gap: .65rem; color: var(--berry); font-size: .7rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.08; }
+    h1 { max-width: 620px; margin: 1.2rem 0 1.25rem; font-size: clamp(3.25rem, 6vw, 5.7rem); letter-spacing: -.045em; }
+    h1 em { color: var(--berry); font-weight: 400; }
+    .hero-copy > p { max-width: 470px; color: var(--muted); font-size: 1.04rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.8rem; }
+    .hero-note { display: flex; align-items: center; gap: .7rem; margin-top: 2.1rem; color: var(--muted); font-size: .78rem; }
+    .note-dot { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #e5dfcf; }
+    .hero-art { position: relative; min-height: 450px; display: grid; place-items: center; }
+    .hero-blob { position: absolute; width: min(100%, 450px); aspect-ratio: 1; border-radius: 48% 52% 44% 56% / 52% 43% 57% 48%; background: #ead7bd; transform: rotate(-8deg); }
+    .hero-blob::before { content: ""; position: absolute; inset: 8%; border: 1px solid rgba(103,43,56,.22); border-radius: inherit; }
+    .cake-plate { position: relative; width: min(75%, 320px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 58%, #fdf7ec 0 48%, #d7c4a5 49% 52%, #f7eddb 53% 65%, #c8b18e 66% 68%, transparent 69%); filter: drop-shadow(0 20px 16px rgba(67,42,28,.14)); }
+    .cake { position: relative; width: 52%; height: 37%; margin-top: -3%; border-radius: 48% 48% 15% 15% / 22% 22% 10% 10%; background: linear-gradient(180deg,#fff0d8 0 20%,#7a3d35 21% 36%,#f6dfba 37% 60%,#9a4f3e 61% 76%,#f4d8aa 77%); box-shadow: inset 0 -7px 0 rgba(78,40,34,.12), 0 12px 16px rgba(68,40,27,.16); }
+    .cake::before { content: ""; position: absolute; top: -13%; left: 0; width: 100%; height: 30%; border-radius: 50%; background: #fff7e9; box-shadow: inset 0 -5px 0 #edcaa9; }
+    .berry { position: absolute; top: -24%; left: 46%; width: 17%; height: 21%; border-radius: 60% 60% 65% 65%; transform: rotate(12deg); background: radial-gradient(circle at 40% 35%, #ed9990 0 4%, transparent 5%), radial-gradient(circle at 67% 55%, #f3c2a4 0 3%, transparent 4%), #b54d58; }
+    .berry::after { content: ""; position: absolute; width: 36%; height: 40%; top: -19%; left: 31%; background: #687b56; clip-path: polygon(50% 0,62% 43%,100% 14%,75% 60%,96% 84%,58% 67%,35% 100%,35% 62%,0 64%,34% 39%); }
+    .floating-tag { position: absolute; right: -1%; bottom: 15%; padding: .8rem 1rem; background: var(--cream); box-shadow: 0 8px 24px rgba(52,37,31,.1); font-family: var(--serif); font-size: .98rem; transform: rotate(3deg); }
+    .floating-tag span { display: block; font: .6rem var(--sans); color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
+    .stamp { position: absolute; top: 8%; left: 3%; width: 90px; height: 90px; border: 1px solid var(--berry); border-radius: 50%; display: grid; place-items: center; color: var(--berry); text-align: center; font-size: .6rem; letter-spacing: .12em; line-height: 1.4; text-transform: uppercase; transform: rotate(-12deg); }
+    .strip { background: var(--cream); border-block: 1px solid var(--line); }
+    .strip-inner { width: min(1160px, calc(100% - 3rem)); margin: auto; min-height: 86px; display: flex; justify-content: space-around; align-items: center; gap: 1.5rem; color: var(--muted); font: .72rem var(--sans); letter-spacing: .17em; text-transform: uppercase; }
+    .strip-inner span::before { content: "✳"; margin-right: .8rem; color: var(--berry); }
+    section.content { width: min(1160px, calc(100% - 3rem)); margin: auto; padding: 7rem 0; }
+    .section-head { max-width: 640px; margin: 0 auto 3rem; text-align: center; }
+    .section-head .eyebrow { justify-content: center; }
+    .section-head h2 { margin: 1rem 0; font-size: clamp(2.5rem, 4vw, 3.6rem); letter-spacing: -.035em; }
+    .section-head p { color: var(--muted); }
+    .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    .product { min-width: 0; }
+    .product-art { position: relative; min-height: 290px; overflow: hidden; border-radius: 48% 48% 8px 8px / 20% 20% 8px 8px; background: #e8dac6; display: grid; place-items: center; }
+    .product-art::before { content: ""; position: absolute; width: 76%; aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(103,43,56,.22); }
+    .product-art.one { background: #ead9c4; }
+    .product-art.two { background: #e2d9ca; }
+    .product-art.three { background: #ead0c3; }
+    .treat { position: relative; font-size: 7rem; filter: drop-shadow(0 12px 8px rgba(54,36,25,.15)); }
+    .product-art .number { position: absolute; top: 1rem; left: 1.2rem; color: var(--berry); font: .7rem var(--sans); letter-spacing: .14em; }
+    .product-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: 1rem 0 .35rem; }
+    .product h3 { margin: 0; font-size: 1.45rem; }
+    .product .price { color: var(--berry); font-size: .86rem; }
+    .product p { margin: 0; color: var(--muted); font-size: .86rem; }
+    .story { display: grid; grid-template-columns: .9fr 1fr; gap: clamp(3rem, 8vw, 8rem); align-items: center; }
+    .story-art { min-height: 440px; position: relative; display: grid; place-items: center; background: #d9dfd0; border-radius: 48% 48% 5px 5px / 22% 22% 5px 5px; }
+    .story-art::before { content: ""; position: absolute; inset: 7%; border: 1px solid rgba(52,37,31,.22); border-radius: inherit; }
+    .story-art .treat { font-size: 8rem; }
+    .story-copy h2 { margin: 1rem 0 1.3rem; font-size: clamp(2.5rem, 4vw, 3.8rem); letter-spacing: -.035em; }
+    .story-copy p { color: var(--muted); }
+    .story-copy .button { margin-top: .8rem; }
+    .details { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin: 1.8rem 0; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+    .details div { font-size: .8rem; color: var(--muted); }
+    .details strong { display: block; color: var(--ink); font-weight: 600; }
+    .menu-block { padding: 5rem 0; background: var(--berry-dark); color: #fff8ef; }
+    .menu-inner { width: min(900px, calc(100% - 3rem)); margin: auto; }
+    .menu-inner .eyebrow { color: #e8b7a2; }
+    .menu-inner h2 { max-width: 560px; margin: 1rem 0 2.5rem; font-size: clamp(2.7rem,5vw,4.2rem); }
+    .menu-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3rem; }
+    .menu-row { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid rgba(255,248,239,.25); }
+    .menu-row span:last-child { color: #edc3a9; white-space: nowrap; }
+    .menu-foot { margin: 1.5rem 0 0; color: #ddc9bc; font-size: .78rem; }
+    .order { width: min(1160px, calc(100% - 3rem)); margin: 7rem auto; padding: clamp(2rem, 6vw, 5rem); background: #e9d7bf; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2rem; }
+    .order h2 { max-width: 660px; margin: .8rem 0; font-size: clamp(2.5rem, 5vw, 4rem); }
+    .order p { max-width: 580px; margin: 0; color: var(--muted); }
+    footer { background: #30231f; color: #fff8ef; }
+    .footer-inner { width: min(1160px, calc(100% - 3rem)); margin: auto; padding: 3rem 0 1.4rem; display: flex; justify-content: space-between; align-items: center; gap: 2rem; }
+    footer .brand small { color: #d0bdb1; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+    .footer-links a { color: #f5e7db; text-decoration: none; font-size: .8rem; }
+    .copyright { width: min(1160px, calc(100% - 3rem)); margin: auto; padding: 1rem 0 1.5rem; border-top: 1px solid rgba(255,255,255,.17); color: #d0bdb1; font-size: .72rem; }
+    @media (max-width: 760px) {
+      nav { width: calc(100% - 2rem); min-height: 70px; gap: 1rem; }
+      .nav-links { gap: .85rem; }
+      .nav-links a { font-size: .75rem; }
+      .nav-links .button { min-height: 40px; padding: .55rem .8rem; }
+      .hero { width: calc(100% - 2rem); padding: 3.5rem 0 4rem; grid-template-columns: 1fr; gap: 1rem; }
+      .hero-art { min-height: 360px; }
+      .hero-blob { width: min(85%, 350px); }
+      .stamp { left: 8%; top: 4%; width: 74px; height: 74px; }
+      .floating-tag { right: 5%; bottom: 8%; }
+      .strip-inner { width: calc(100% - 2rem); flex-wrap: wrap; justify-content: center; padding: 1.2rem 0; gap: .7rem 1.2rem; font-size: .62rem; }
+      section.content { width: calc(100% - 2rem); padding: 5rem 0; }
+      .products { grid-template-columns: 1fr; gap: 2rem; }
+      .product-art { min-height: 300px; }
+      .story { grid-template-columns: 1fr; gap: 2.5rem; }
+      .story-art { min-height: 350px; }
+      .menu-list { grid-template-columns: 1fr; }
+      .order { width: calc(100% - 2rem); margin: 5rem auto; grid-template-columns: 1fr; }
+      .footer-inner { width: calc(100% - 2rem); align-items: flex-start; flex-direction: column; }
+      .copyright { width: calc(100% - 2rem); }
+    }
+    @media (max-width: 420px) { .nav-links a:not(.button) { display: none; } h1 { font-size: 3.2rem; } }
+  </style>
+</head>
+<body>
+  <div class="announcement">Feito com carinho, servido fresquinho</div>
+  <div class="nav-wrap">
+    <nav aria-label="Navegação principal">
+      <a class="brand" href="#inicio"><span class="brand-mark">✳</span><span>Sua Doceria<small>confeitaria & café</small></span></a>
+      <div class="nav-links">
+        <a href="#vitrine">Vitrine</a><a href="#historia">Nossa casa</a><a href="#cardapio">Cardápio</a>
+        <a class="button" href="#pedidos">Fazer um pedido</a>
+      </div>
+    </nav>
+  </div>
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <div class="eyebrow">Um doce momento</div>
+        <h1>Pequenas alegrias, <em>feitas à mão.</em></h1>
+        <p>Bolos, doces e bons encontros. Descubra sabores preparados com cuidado para deixar o seu dia um pouco mais gostoso.</p>
+        <div class="hero-actions"><a class="button" href="#vitrine">Conheça a vitrine <span aria-hidden="true">↗</span></a><a class="button light" href="#cardapio">Ver cardápio</a></div>
+        <div class="hero-note"><span class="note-dot">✿</span> Produção artesanal em pequenos lotes</div>
+      </div>
+      <div class="hero-art" aria-label="Ilustração decorativa de um bolo artesanal">
+        <div class="hero-blob"></div><div class="cake-plate"><div class="cake"><i class="berry"></i></div></div>
+        <div class="stamp">feito<br>com afeto<br>todos os dias</div><div class="floating-tag"><span>Uma sugestão da casa</span>Bolo de frutas vermelhas</div>
+      </div>
+    </section>
+    <div class="strip"><div class="strip-inner"><span>Bolos</span><span>Docinhos</span><span>Cafés</span><span>Encomendas</span></div></div>
+    <section class="content" id="vitrine">
+      <div class="section-head"><div class="eyebrow">Da nossa cozinha</div><h2>Um convite para provar.</h2><p>Uma seleção de ideias para apresentar os produtos da sua doceria. Troque nomes, descrições, preços e imagens pelo seu cardápio.</p></div>
+      <div class="products">
+        <article class="product"><div class="product-art one"><span class="number">01 / BOLOS</span><span class="treat" aria-hidden="true">🍰</span></div><div class="product-meta"><h3>Bolos e fatias</h3><span class="price">a partir de R$ 12</span></div><p>Camadas macias, recheios generosos e sabores que combinam com qualquer ocasião.</p></article>
+        <article class="product"><div class="product-art two"><span class="number">02 / DOCINHOS</span><span class="treat" aria-hidden="true">🧁</span></div><div class="product-meta"><h3>Docinhos da casa</h3><span class="price">a partir de R$ 4</span></div><p>Pequenos no tamanho, cheios de sabor. Perfeitos para presentear ou dividir.</p></article>
+        <article class="product"><div class="product-art three"><span class="number">03 / CAFÉ</span><span class="treat" aria-hidden="true">☕</span></div><div class="product-meta"><h3>Café & companhia</h3><span class="price">a partir de R$ 8</span></div><p>Uma pausa gostosa com bebidas quentes, acompanhamentos e conversa boa.</p></article>
+      </div>
+    </section>
+    <section class="content story" id="historia">
+      <div class="story-art" aria-label="Ilustração decorativa de confeitaria"><span class="treat" aria-hidden="true">🍓</span></div>
+      <div class="story-copy"><div class="eyebrow">Sobre a doceria</div><h2>Uma história que começa na cozinha.</h2><p>Este espaço é seu para contar como a doceria nasceu, o que inspira suas receitas e o cuidado colocado em cada encomenda.</p><p>Compartilhe um pouco da sua personalidade: uma lembrança de família, um ingrediente favorito ou o jeito especial de receber cada cliente.</p><div class="details"><div><strong>Feito por aqui</strong>Produção artesanal</div><div><strong>Para celebrar</strong>Encomendas sob consulta</div></div><a class="button light" href="#pedidos">Conheça nosso trabalho</a></div>
+    </section>
+    <section class="menu-block" id="cardapio">
+      <div class="menu-inner"><div class="eyebrow">Um gostinho do menu</div><h2>Escolha seu próximo favorito.</h2>
+        <div class="menu-list">
+          <div class="menu-row"><span>Bolo de chocolate</span><span>R$ 14</span></div><div class="menu-row"><span>Fatia de bolo do dia</span><span>R$ 12</span></div>
+          <div class="menu-row"><span>Caixa com 6 docinhos</span><span>R$ 24</span></div><div class="menu-row"><span>Brownie artesanal</span><span>R$ 10</span></div>
+          <div class="menu-row"><span>Café coado</span><span>R$ 8</span></div><div class="menu-row"><span>Kit para comemorar</span><span>sob consulta</span></div>
+        </div><p class="menu-foot">Valores e disponibilidade são exemplos. Atualize esta lista com o seu cardápio.</p>
+      </div>
+    </section>
+    <section class="order" id="pedidos"><div><div class="eyebrow">Vamos adoçar o seu dia?</div><h2>Tem uma ocasião especial chegando?</h2><p>Conte o que você está planejando. A gente ajuda a escolher os sabores e montar uma encomenda do seu jeito.</p></div><a class="button" href="#" target="_blank" rel="noopener">Conversar sobre um pedido ↗</a></section>
+  </main>
+  <footer><div class="footer-inner"><a class="brand" href="#inicio"><span class="brand-mark">✳</span><span>Sua Doceria<small>confeitaria & café</small></span></a><div class="footer-links"><a href="#vitrine">Vitrine</a><a href="#cardapio">Cardápio</a><a href="#pedidos">Pedidos</a><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram ↗</a></div></div><div class="copyright">© 2026 Sua Doceria · Um modelo demonstrativo para docerias. Atualize nome, contatos, produtos e valores antes de publicar.</div></footer>
+</body>
+</html>
+
